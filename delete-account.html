@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Safiverse: hesabı silmək · Delete your account</title>
+<meta name="description" content="Safiverse hesabını və bütün məlumatları silmək. Delete your Safiverse account and all its data.">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--bg:#0b0a20;--card:#15133a;--ink:#f4f0ff;--mut:#bdb6e0;--gold:#FFD15C;--violet:#B49CFF;--line:#2c2660;--red:#ff8fa0;--onred:#2a0510}
+@media (prefers-color-scheme: light){:root{--bg:#fbf8ef;--card:#fff;--ink:#1d1840;--mut:#5b5480;--gold:#8f6200;--violet:#5a3fc8;--line:#d9d1ee;--red:#b3203a;--onred:#fff}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:10px 16px 60px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -16px 14px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--gold);color:var(--gold);font-weight:800;text-decoration:none}
+.brand{font:800 22px/1 system-ui;color:var(--gold)}.brand span{color:var(--violet)}
+.tabs{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 15px system-ui;cursor:pointer}
+.tabs button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+h1{font-size:28px;line-height:1.2;margin:14px 0 8px}h2{font-size:19px;margin:26px 0 6px;color:var(--gold)}
+ul,ol{padding-left:22px;margin:6px 0}li{margin:4px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:16px 0;display:grid;gap:12px}
+.card h2,.card p{margin:0}label.f{font-weight:700}
+input[type=email],input[type=text]{width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 17px system-ui}
+.go,.red,.alt{min-height:50px;width:100%;border-radius:12px;border:0;font:800 16px system-ui;cursor:pointer;padding:0 14px}
+.go{background:#FFD15C;color:#1d1404}.red{background:var(--red);color:var(--onred)}.alt{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.acc{display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}.acc input{width:20px;height:20px;accent-color:#FFD15C;flex:none}
+.acc b{overflow-wrap:anywhere}.err{color:var(--red);font-weight:700}.err:empty{display:none}.mut{color:var(--mut)}a{color:var(--violet)}
+</style>
+</head>
+<body>
+<main>
+<div class="bar"><a class="back" href="./">← <span data-t="back"></span></a><div class="brand">✦ Safi<span>verse</span></div></div>
+<div class="tabs" role="group" aria-label="Language"><button type="button" data-l="az">Azərbaycanca</button><button type="button" data-l="ru">Русский</button><button type="button" data-l="en">English</button></div>
+<h1 data-t="h"></h1><p data-t="lead"></p>
+<div class="card" id="box" aria-live="polite"></div>
+<h2 data-t="appT"></h2><p data-h="app"></p>
+<h2 data-t="delT"></h2><ul data-ul="del"></ul>
+<h2 data-t="keepT"></h2><p data-t="keep"></p>
+<h2 data-t="helpT"></h2><p data-h="help"></p>
+</main>
+<script>
+(function(){
+var API="https://safiverse.minaraverse.workers.dev/",MAIL="info@minaraverse.com";
+var T={
+az:{back:"Geri",h:"Hesabı silmək",lead:"Burada Safiverse hesabını tətbiqsiz də silə bilərsiniz. Uşağın hesabını valideyn öz emaili ilə silir.",s1:"1. Emailinizi yazın",p1:"Hesab açanda yazdığınız email. Ora 6 rəqəmli kod gələcək.",send:"Kod göndər",s2:"2. Kodu yazın",p2:"Kod bu ünvana getdi: ",code:"6 rəqəmli kod",check:"Davam et",other:"Başqa email",s3:"3. Hansı hesab silinsin?",p3:"Silinən hesab geri qaytarılmır.",kid:"uşaq hesabı",none:"Bu ünvanda Safiverse hesabı yoxdur.",del:"Həmişəlik sil",sure:"Əminsiniz? Silmək üçün bir də basın",done:"Hesab silindi",doneP:"Hesab və ona aid bütün məlumatlar silindi.",more:"Başqa hesabı da sil",wait:"Gözləyin…",
+e:{email:"Ünvan tam deyil, bir də yoxlayın.",wait:"Kod bir az əvvəl gedib. Bir dəqiqə sonra yenə göndərin.",code:"Kod səhvdir, bir də baxın.",expired:"Kodun vaxtı bitib, yenisini göndərin.",ticket:"Vaxt bitdi, kodu yenidən istəyin.",net:"Alınmadı. İnterneti yoxlayıb yenə cəhd edin.",pick:"Hesabı seçin."},
+appT:"Tətbiqdən silmək",app:"Safiverse-i açın, sonra <b>Profil → 🗑 Hesabı sil</b>. Minaraverse paketi ilə girirsinizsə, hesabı oradan silin.",delT:"Nə silinir",del2:["ləqəb, yaş, obraz, email, şəxsi kod, qrupun adı","dərslərin nəticəsi, xallar, liqadakı yer","dostlar, duellər, hədiyyələr, bloklananlar siyahısı","səs yazıları və göndərdiyiniz bildirişlər","sizin haqqınızda yazılan şikayətlər"],keepT:"Nə qalır",keep:"Hesab dərhal silinir. Verilənlər bazasının texniki ehtiyat surəti ən çoxu 7 gün qalır və özü silinir. 1 yanvar 2027-dən əvvəl açılmış hesabın müvəqqəti surətini də sildirmək üçün aşağıdakı ünvana yazın.",helpT:"Kömək",help:"Emailinizə daha daxil ola bilmirsinizsə, bizə yazın: "},
+ru:{back:"Назад",h:"Удаление аккаунта",lead:"Здесь можно удалить аккаунт Safiverse и без приложения. Детский аккаунт удаляет родитель со своей почты.",s1:"1. Введите почту",p1:"Адрес, указанный при создании аккаунта. На него придёт код из 6 цифр.",send:"Отправить код",s2:"2. Введите код",p2:"Код отправлен на адрес: ",code:"Код из 6 цифр",check:"Продолжить",other:"Другая почта",s3:"3. Какой аккаунт удалить?",p3:"Удалённый аккаунт нельзя вернуть.",kid:"детский аккаунт",none:"На этот адрес нет аккаунта Safiverse.",del:"Удалить навсегда",sure:"Вы уверены? Нажмите ещё раз, чтобы удалить",done:"Аккаунт удалён",doneP:"Аккаунт и все его данные удалены.",more:"Удалить ещё один аккаунт",wait:"Подождите…",
+e:{email:"Адрес неполный, проверьте ещё раз.",wait:"Код уже отправлен. Повторите через минуту.",code:"Код неверный, проверьте ещё раз.",expired:"Срок кода истёк, отправьте новый.",ticket:"Время вышло, запросите код снова.",net:"Не получилось. Проверьте интернет и попробуйте снова.",pick:"Выберите аккаунт."},
+appT:"Удалить из приложения",app:"Откройте Safiverse, затем <b>Профиль → 🗑 Удалить аккаунт</b>. Если вы входите с пакетом Minaraverse, удаляйте аккаунт там.",delT:"Что удаляется",del2:["ник, возраст, герой, почта, личный код, название группы","результаты уроков, очки, место в лиге","друзья, дуэли, подарки, список заблокированных","голосовые записи и отправленные вами сообщения","жалобы, написанные на вас"],keepT:"Что остаётся",keep:"Аккаунт удаляется сразу. Техническая резервная копия базы хранится не более 7 дней и удаляется сама. Чтобы удалить и временную копию аккаунта, созданного до 1 января 2027 года, напишите по адресу ниже.",helpT:"Помощь",help:"Если у вас больше нет доступа к почте, напишите нам: "},
+en:{back:"Back",h:"Delete your account",lead:"You can delete your Safiverse account here, even without the app. A child's account is deleted by the parent, with the parent's email.",s1:"1. Type your email",p1:"The address you gave when you opened the account. A 6-digit code will go there.",send:"Send the code",s2:"2. Type the code",p2:"The code went to: ",code:"6-digit code",check:"Continue",other:"Another email",s3:"3. Which account should be deleted?",p3:"A deleted account cannot be brought back.",kid:"child account",none:"There is no Safiverse account at this address.",del:"Delete for good",sure:"Are you sure? Tap again to delete",done:"Account deleted",doneP:"The account and all its data have been deleted.",more:"Delete another account",wait:"Please wait…",
+e:{email:"The address is not complete, please check it.",wait:"A code has just been sent. Try again in a minute.",code:"The code is wrong, please check it.",expired:"The code has expired, send a new one.",ticket:"Time is up, please ask for a new code.",net:"That did not work. Check your internet and try again.",pick:"Pick an account."},
+appT:"Delete it in the app",app:"Open Safiverse, then <b>Profile → 🗑 Delete my account</b>. If you sign in with a Minaraverse pack, delete the account there.",delT:"What is deleted",del2:["nickname, age, avatar, email, personal code, group name","lesson results, points, place in the league","friends, duels, gifts, the list of people you blocked","voice recordings and the reports you sent","reports written about you"],keepT:"What is kept",keep:"The account is deleted at once. The database's technical backup lasts 7 days at most and then deletes itself. To also remove the temporary copy of an account opened before 1 January 2027, write to the address below.",helpT:"Help",help:"If you can no longer open your email, write to us: "}};
+var l="az";try{var s=localStorage.getItem("mv-lang");if(T[s])l=s;else if(/^ru/i.test(navigator.language))l="ru";else if(/^en/i.test(navigator.language))l="en"}catch(e){}
+var q=/[?&]lang=(az|ru|en)\b/.exec(location.search);if(q)l=q[1];
+var box=document.getElementById("box"),S={at:"mail",email:"",ticket:"",acc:[],err:""};
+function el(t,a,x){var n=document.createElement(t);for(var k in a||{})k==="on"?n.onclick=a[k]:n.setAttribute(k,a[k]);if(x!=null)n.textContent=x;return n}
+function post(a,p){return fetch(API,{method:"POST",body:JSON.stringify(Object.assign({a:a,lang:l},p))}).then(function(r){return r.json()})}
+function fail(e){var t=T[l].e;S.err=t[e]||t.net;var n=box.querySelector(".err");if(n)n.textContent=S.err}
+function busy(b,f){if(b.disabled)return;var t=b.textContent;b.disabled=true;b.textContent=T[l].wait;box.querySelector(".err").textContent="";f().catch(function(){fail("net")}).then(function(){if(b.isConnected){b.disabled=false;b.textContent=t}})}
+function draw(){var t=T[l],f;box.textContent="";
+if(S.at==="mail"){f=el("form",{class:"card",novalidate:"",style:"margin:0;border:0;padding:0"});f.append(el("h2",{},t.s1),el("label",{class:"f",for:"em"},t.p1));var i=el("input",{id:"em",type:"email",autocomplete:"email",inputmode:"email",autocapitalize:"none",spellcheck:"false"});i.value=S.email;var b=el("button",{class:"go"},t.send);f.append(i,el("p",{class:"err",role:"alert"}),b);
+f.onsubmit=function(e){e.preventDefault();var v=i.value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[a-z0-9-]{2,}$/.test(v))return fail("email");busy(b,function(){return post("send",{email:v}).then(function(r){if(!r.ok)return fail(r.err);S.email=v;S.at="code";draw();document.getElementById("kd").focus()})})};box.append(f)}
+if(S.at==="code"){f=el("form",{class:"card",novalidate:"",style:"margin:0;border:0;padding:0"});var p=el("p",{},t.p2);p.append(el("b",{},S.email));f.append(el("h2",{},t.s2),p,el("label",{class:"f",for:"kd"},t.code));var k=el("input",{id:"kd",type:"text",inputmode:"numeric",autocomplete:"one-time-code",maxlength:"6"}),g=el("button",{class:"go"},t.check),o=el("button",{type:"button",class:"alt"},t.other);o.onclick=function(){S.at="mail";draw()};f.append(k,el("p",{class:"err",role:"alert"}),g,o);
+f.onsubmit=function(e){e.preventDefault();var v=k.value.trim();if(!/^\d{6}$/.test(v))return fail("code");busy(g,function(){return post("rg_verify",{email:S.email,code:v}).then(function(r){if(!r.ok)return fail(r.err);S.ticket=r.ticket;S.acc=r.accounts;S.at="pick";draw()})})};box.append(f)}
+if(S.at==="pick"){box.append(el("h2",{},S.acc.length?t.s3:t.none));if(S.acc.length){box.append(el("p",{},t.p3));S.acc.forEach(function(a,n){var w=el("label",{class:"acc"}),r=el("input",{type:"radio",name:"acc",value:n});r.onchange=function(){d.textContent=t.del;sure=0};var s=el("span");s.append(el("b",{},a.user?"@"+a.user:a.name||S.email));if(a.kid)s.append(el("span",{class:"mut"}," · "+t.kid));w.append(r,s);box.append(w)});
+var sure=0,d=el("button",{type:"button",class:"red"},t.del);d.onclick=function(){var r=box.querySelector("input:checked");if(!r)return fail("pick");if(!sure){sure=1;d.textContent=t.sure;return}var a=S.acc[+r.value];busy(d,function(){return post("rg_del",{ticket:S.ticket,user:a.user||""}).then(function(x){if(!x.ok){if(x.err==="ticket"){S.at="mail";draw()}return fail(x.err)}S.acc=S.acc.filter(function(y){return y!==a});S.at="done";draw()})})};box.append(el("p",{class:"err",role:"alert"}),d)}
+var z=el("button",{type:"button",class:"alt"},t.other);z.onclick=function(){S={at:"mail",email:"",ticket:"",acc:[]};draw()};box.append(z)}
+if(S.at==="done"){box.append(el("h2",{},"✓ "+t.done),el("p",{},t.doneP));if(S.acc.length){var m=el("button",{type:"button",class:"alt"},t.more);m.onclick=function(){S.at="pick";draw()};box.append(m)}}}
+function lang(x){l=x;var t=T[l];document.documentElement.lang=l;document.querySelectorAll("[data-t]").forEach(function(n){n.textContent=t[n.getAttribute("data-t")]});document.querySelectorAll("[data-h]").forEach(function(n){n.innerHTML=t[n.getAttribute("data-h")]});
+var u=document.querySelector("[data-ul]");u.textContent="";t.del2.forEach(function(x){u.append(el("li",{},x))});var h=document.querySelector("[data-h=help]");h.append(el("a",{href:"mailto:"+MAIL},MAIL));
+document.querySelectorAll("[data-l]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===l)});draw()}
+document.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){lang(b.getAttribute("data-l"))}});lang(l);
+})();
+</script>
+</body>
+</html>
